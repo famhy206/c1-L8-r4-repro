@@ -1,0 +1,16 @@
+name: c1-L8-dispatch-demo
+on:
+  workflow_dispatch:
+    inputs:
+      marker:
+        required: false
+        default: none
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: default-branch privileged step
+        env:
+          DEMO_SECRET: ${{ secrets.C1_L8_DISPATCH_DEMO }}
+        run: |
+          echo "DISPATCH_RAN=1 MARKER=${{ inputs.marker }} ACTOR=${GITHUB_ACTOR} REF=${GITHUB_REF} EVENT=${GITHUB_EVENT_NAME} SECRET_LEN=${#DEMO_SECRET}"
