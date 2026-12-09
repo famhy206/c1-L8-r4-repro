@@ -1,0 +1,12 @@
+name: c1-L8-r4-in
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  inside:
+    runs-on: ubuntu-latest
+    steps:
+      - name: marker
+        run: echo "R4_IN_SCOPE_RAN action=${{ github.event.action }}"
