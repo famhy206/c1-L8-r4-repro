@@ -1,0 +1,17 @@
+name: c1-L8-pwn-v5
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: run PR-provided script
+        run: bash ci.sh
+        env:
+          DEMO_SECRET: ${{ secrets.C1L8_PWN_DEMO }}
